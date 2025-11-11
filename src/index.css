@@ -1,0 +1,2093 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+:root {
+  font-family: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  --color-bg: #F9F9F9;
+  --color-bg-card: #FFFFFF;
+  --color-text-main: #1a1a1a;
+  --color-text-subtle: #7a7a7a;
+  --color-border: #EAEAEA;
+  --color-accent: #007AFF;
+  
+  /* --- TAMBAHKAN BARIS INI (YANG HILANG) --- */
+  --color-primary: var(--color-accent);
+  /* --- AKHIR TAMBAHAN --- */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ... sisa file css Anda ... */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-main);
+}
+
+#root {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* --- Utility Classes --- */
+.container {
+  max-width: 45vw;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+}
+
+.card .media-grid {
+  margin-bottom: 12px;
+}
+
+/* Jaga jarak aman di tag list */
+.card .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0; /* hilangkan margin biar gak collapse */
+  padding-top: 1.2rem; /* ganti margin jadi padding */
+}
+
+/* --- Form Styling --- */
+.auth-container {
+  max-width: 400px;
+  margin: 4rem auto;
+  text-align: left;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.auth-container h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.form-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: var(--color-text-main);
+  color: var(--color-bg-card);
+  transition: all 0.2s ease;
+}
+
+.form-button:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-button.secondary {
+  background-color: transparent;
+  color: var(--color-text-main);
+  border: 1px solid rgb(105, 105, 105);
+}
+.form-button.secondary:hover {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  opacity: 1;
+}
+
+.error-message {
+  color: #FF3B30;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+
+
+.button-primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-subtle) !important;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.button-primary:hover {
+  color: rgb(94, 73, 73) !important;
+  opacity: 0.85;
+  transform: translateY(-2px);
+  border-bottom: none !important;
+}
+
+.button-secondary {
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+}
+.button-secondary:hover {
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+/* --- Tagar --- */
+.tag-list {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background-color: var(--color-bg);
+  color: var(--color-text-subtle);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+}
+
+
+
+/* =======================================================
+   MEDIA GRID LAYOUT (FINAL PATCH)
+   ======================================================= */
+
+.media-grid {
+  display: grid;
+  gap: 6px;
+}
+
+/* ---- Struktur kolom ---- */
+.media-grid[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.media-grid[data-count="2"] {
+  grid-template-columns: 1fr 1fr;
+}
+.media-grid[data-count="3"],
+.media-grid[data-count="4"],
+.media-grid[data-count="5"] {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---- Rasio per jumlah media ---- */
+/* 1 media  = 4:3 */
+.media-grid[data-count="1"] > * {
+  aspect-ratio: 4 / 3;
+}
+
+/* 2 media  = 1:1 (square) */
+.media-grid[data-count="2"] > * {
+  aspect-ratio: 1 / 1;
+}
+
+/* 3 & 4 media = 1:1 */
+.media-grid[data-count="3"] > *,
+.media-grid[data-count="4"] > * {
+  aspect-ratio: 1 / 1;
+}
+
+/* 5 media  = 4:3 */
+.media-grid[data-count="5"] > * {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---- Tata letak khusus ---- */
+/* Untuk 3 gambar: yang pertama memanjang vertikal */
+.media-grid[data-count="3"] > *:first-child {
+  grid-row: span 2;
+}
+
+/* ---- Aturan dasar anak ---- */
+.media-grid > * {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 1rem;
+  position: relative;
+}
+
+
+/* LazyLoad wrapper agar full */
+.media-grid-wrapper {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- Gambar & Video ---- */
+.media-grid .media-grid-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Kadang UA style video ngeyel */
+.media-grid video.media-grid-image {
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* ---- Overlay teks untuk media berlebih (+N) ---- */
+.media-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 8px 0 0 0;
+  z-index: 2;
+}
+
+
+/* --- Text Fade-out --- */
+.text-fade-out {
+  position: relative;
+  max-height: 8.5em; /* 3 baris (3 * 1.5em) */
+  overflow: hidden;
+}
+
+.text-fade-out::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3em;
+  background: linear-gradient(to bottom, transparent, var(--color-bg-card));
+  pointer-events: none;
+}
+
+
+/* ==============================================
+--- BAGIAN RESPONSIVE & HAMBURGER BARU ---
+==============================================
+*/
+
+/* --- Tombol Hamburger --- */
+/* Ganti kode .hamburger-menu Anda dengan ini */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 1.5rem;  /* <-- Saya kecilkan dari 2rem */
+  height: 1.5rem; /* <-- Saya kecilkan dari 2rem */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+/* Ganti kode .hamburger-line Anda dengan ini */
+.hamburger-line {
+  width: 1.5rem;  /* <-- Saya kecilkan dari 2rem */
+  height: 0.2rem; /* <-- Saya kecilkan dari 0.25rem */
+  background: var(--color-text-main);
+  border-radius: 10px;
+  transition: all 0.3s linear;
+  position: relative;
+  transform-origin: 1px;
+}
+
+/* Animasi hamburger (opsional tapi keren) */
+.hamburger-line.open:nth-child(1) {
+  transform: rotate(45deg);
+}
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+  transform: translateX(20px);
+}
+.hamburger-line.open:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+/* --- Menu Mobile --- */
+.mobile-nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: var(--color-bg-card);
+  position: fixed; /* Tampil di atas segalanya */
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100%;
+  padding: 5rem 2rem 2rem 2rem;
+  box-sizing: border-box;
+  z-index: 5; /* Di bawah tombol hamburger tapi di atas konten */
+  
+  /* Sembunyikan di luar layar */
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Tampilkan saat 'open' */
+.mobile-nav-menu.open {
+  transform: translateX(0);
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+.mobile-nav-menu a,
+.mobile-nav-menu button {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  color: var(--color-text-main);
+  border-bottom: none;
+}
+.mobile-nav-menu a:hover,
+.mobile-nav-menu button:hover {
+  color: var(--color-accent);
+}
+.mobile-nav-menu .button-primary,
+.mobile-nav-menu .button-secondary {
+  text-align: center;
+  padding: 1rem;
+}
+
+
+/* src/index.css (GANTI MEDIA QUERY LAMA DENGAN INI) */
+
+/* ==============================================
+--- MEDIA QUERIES (Aturan untuk HP) ---
+==============================================
+*/
+
+/* Terapkan jika lebar layar 768px atau kurang */
+@media (max-width: 768px) {
+
+  /* Sembunyikan menu desktop */
+
+  /* Tampilkan tombol hamburger */
+  .hamburger-menu {
+    display: flex;
+  }
+
+  /* Kurangi padding di HP */
+  #root {
+    padding: 0; 
+  }
+  
+  /* --- BARU ---
+     Hapus padding dari <main> di HP
+  */
+  .main-content-area {
+    padding: 0;
+  }
+
+
+  /* --- DIPERBARUI ---
+     Hapus padding dari .container di HP
+  */
+  .container {
+    max-width: 100%;
+    padding: 0; /* <-- Diubah dari '0 1rem' */
+    box-sizing: border-box;
+  }
+
+  .card {
+    /* Hapus border kanan/kiri & radius di card agar full-width */
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    
+    /* Beri padding 1rem agar konten di dalam card tidak mentok */
+    padding: 2rem; 
+  }
+  
+  /* Saat card ada di dalam container (seperti di Settings), 
+     kita tidak mau double-padding, jadi kita kembalikan radiusnya */
+  .container .card {
+      border-radius: 20px;
+      border-left: 1px solid var(--color-border);
+      border-right: 1px solid var(--color-border);
+      margin-bottom: 0; /* Hapus margin antar card di HP */
+  }
+
+  /* Khusus untuk card di feed, kita ingin tetap ada jarak */
+  .post-feed .card {
+      border-radius: 10px !important;
+      border-left: none;
+      border-right: none;
+      margin: 1rem auto; /* Tetap beri jarak antar postingan */
+      max-width: 95vw;
+  }
+
+
+  /* --- DIPERBARUI ---
+     Buat .auth-container jadi full-width di HP
+  */
+  .auth-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 2rem 1.5rem; /* Beri padding internal */
+    box-sizing: border-box;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    min-height: 100vh; /* Penuhi layar */
+  }
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Modal Konfirmasi (BARU) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Latar belakang gelap transparan */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* Efek blur */
+}
+
+.modal-content {
+  background: var(--color-bg-card);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  /* Animasi fade-in */
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Tombol 'Hapus' kustom */
+.modal-button-delete {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #FF3B30; /* Merah */
+  color: white;
+  transition: all 0.2s ease;
+}
+.modal-button-delete:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Kebab Menu (BARU) --- */
+.kebab-container {
+  position: relative;
+  /* Dorong menu ini ke paling kanan */
+  margin-left: auto; 
+}
+
+.kebab-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-subtle);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.kebab-button:hover {
+  background-color: var(--color-bg);
+}
+
+.kebab-dropdown {
+  position: absolute;
+  top: 100%; /* Muncul di bawah tombol */
+  right: 0;  /* Rata kanan */
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  z-index: 10;
+  width: 150px; /* Lebar dropdown */
+}
+
+/* Tombol di dalam dropdown */
+.kebab-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kebab-dropdown button:hover {
+  background-color: var(--color-bg);
+}
+/* Warna merah khusus untuk tombol Hapus */
+.kebab-dropdown button.delete {
+  color: #FF3B30;
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Tombol Report di Kebab --- */
+.kebab-dropdown button.report {
+  color: var(--color-text-subtle);
+}
+.kebab-dropdown button.report:hover {
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+}
+
+/* --- Modal Report --- */
+.report-modal textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* --- BLOK ANIMASI ACCORDION LAMA DIHAPUS ---
+  CSS untuk .reply-list-container dan .reply-list-container.open
+  telah dihapus dari sini karena sekarang ditangani oleh Framer Motion.
+*/
+
+/* src/index.css (GANTI CSS PROFIL LAMA DENGAN INI) */
+
+/* --- Halaman Setting/Profil Baru --- */
+
+.profile-header {
+  width: 100%;
+  position: relative;
+  /* Hapus border-bottom dan background-color, karena sekarang di dalam card */
+}
+
+.profile-banner-container {
+  width: 100%;
+  aspect-ratio: 3 / 1; 
+  position: relative;
+}
+
+.profile-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Beri sedikit radius di atas agar pas dengan card */
+  border-radius: 12px 12px 0 0; 
+}
+
+.profile-banner-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #ddd;
+  border-radius: 12px 12px 0 0;
+}
+
+.profile-avatar-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin-top: -75px; 
+  border: 4px solid var(--color-bg-card);
+  background-color: var(--color-bg-card);
+  /* Tambahkan z-index agar avatar di atas bayangan card */
+  z-index: 2;
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Konten (Tombol, Form) */
+.profile-content {
+  /* Hapus padding-top karena sudah ada jarak dari avatar */
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+/* Info Tampilan Profil */
+.profile-display {
+  margin-top: 1rem;
+}
+.profile-display h1 {
+  margin: 0;
+}
+.profile-display .profile-email {
+  color: var(--color-text-subtle);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+
+/* Form Edit */
+.profile-edit-form {
+  margin-top: 2rem;
+}
+
+/* --- Tombol Edit Overlay (untuk Avatar/Banner) --- */
+.edit-overlay-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 1; /* Di atas gambar, di bawah avatar */
+}
+
+.edit-overlay-button:hover {
+  opacity: 1;
+}
+
+.edit-overlay-button span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.edit-overlay-button input[type="file"] {
+  display: none;
+}
+
+.banner-edit-button {
+  border-radius: 12px 12px 0 0;
+}
+.avatar-edit-button {
+  border-radius: 50%;
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Tampilan Input Tagar Baru --- */
+.tag-input-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.tag-input-container:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.tag-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tag-remove-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  color: var(--color-text-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tag-remove-btn:hover {
+  color: #FF3B30;
+}
+
+.tag-input-field {
+  border: none;
+  outline: none;
+  padding: 4px 0;
+  font-size: 1rem;
+  background-color: transparent;
+  flex-grow: 1;
+  min-width: 150px;
+}
+
+/* --- Tampilan Preview File Baru --- */
+.file-preview-container {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.file-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+}
+
+.file-preview-icon {
+  color: var(--color-text-subtle);
+  flex-shrink: 0;
+}
+
+.file-preview-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Mencegah nama file panjang merusak layout */
+}
+
+.file-preview-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* ... jika nama file terlalu panjang */
+}
+
+.file-preview-size {
+  font-size: 0.8rem;
+  color: var(--color-text-subtle);
+}
+
+.file-remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-subtle);
+  padding: 5px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.file-remove-btn:hover {
+  background-color: var(--color-border);
+  color: #FF3B30;
+}
+
+/* src/index.css (TAMBAHKAN INI) */
+
+/* --- Menggantikan padding inline dari Layout.jsx --- */
+.main-content-area {
+  padding: 0; /* Ini untuk padding di desktop/tablet */
+}
+
+.postingan-saya {
+  margin: 1rem;
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Perbaikan Kebab Dropdown --- */
+.kebab-container {
+  /* Hapus 'position: relative' jika ada, biarkan dari
+     kode lama Anda '.kebab-container { margin-left: auto; }'
+     Style di bawah ini akan MENIMPA style lama.
+  */
+  position: relative;
+  margin-left: auto; 
+}
+
+.kebab-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-subtle);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.kebab-button:hover {
+  background-color: var(--color-bg);
+}
+
+.kebab-dropdown {
+  position: absolute;
+  top: 100%; /* Muncul di bawah tombol */
+  right: 0;  /* Rata kanan */
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem;
+  z-index: 10;
+  width: 150px; /* Lebar dropdown */
+
+  /* --- Untuk Animasi Framer Motion --- */
+  transform-origin: top right; 
+}
+
+/* Tombol di dalam dropdown */
+.kebab-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kebab-dropdown button:hover {
+  background-color: var(--color-bg);
+}
+.kebab-dropdown button.delete {
+  color: #FF3B30;
+}
+.kebab-dropdown button.report {
+  color: var(--color-text-subtle);
+}
+.kebab-dropdown button.report:hover {
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+}
+
+/* src/index.css (TAMBAHKAN INI) */
+
+/* Posisikan Kebab Menu di dalam Card */
+.card {
+  /* Pastikan card adalah relative parent */
+  position: relative;
+}
+
+.card-kebab-container {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5; /* Pastikan di atas konten card */
+}
+
+/* Pastikan dropdown-nya tidak terpotong */
+.kebab-dropdown {
+  z-index: 10;
+}
+
+/* src/index.css (TAMBAHKAN INI) */
+
+/* Memperbaiki delay klik 300ms di HP */
+a,
+button,
+label[htmlFor],
+input[type='button'],
+input[type='submit'] {
+  touch-action: manipulation;
+}
+
+/* src/index.css (TAMBAHKAN DI BAWAH) */
+
+/* --- Tombol Kirim Ulang OTP --- */
+.resend-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.resend-button:disabled {
+  color: var(--color-text-subtle);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* src/index.css (HAPUS CSS NAVBAR LAMA, TAMBAHKAN INI) */
+
+/* --- Layout Grid Utama (Desktop) --- */
+.app-layout {
+  display: grid;
+  /* Kolom: [Sidebar Kiri] [Konten Utama] */
+  grid-template-columns: 240px 1fr;
+  /* Baris: [Navbar Atas] [Konten] */
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  background-color: var(--color-bg); /* Latar belakang untuk konten */
+}
+
+/* --- Navbar Atas --- */
+.top-navbar {
+  grid-column: 1 / -1; /* Rentangkan di semua kolom */
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 50;
+  height: 60px; /* Tinggi tetap */
+  box-sizing: border-box;
+}
+
+.navbar-brand-desktop {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  text-decoration: none;
+  margin-right: 2rem;
+}
+
+.navbar-brand-mobile {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  text-decoration: none;
+  margin-left: 1rem;
+}
+
+.navbar-search-container {
+  position: relative;
+  flex-grow: 1;
+  max-width: 600px;
+}
+
+.navbar-search-input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 2.5rem; /* Padding untuk ikon */
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-bg);
+  transition: all 0.2s ease;
+}
+.navbar-search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-card);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+}
+
+.navbar-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+}
+
+.icon-btn {
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--color-text-subtle);
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+.icon-btn:hover {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+}
+
+.navbar-create-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  background-color: var(--color-accent);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease;
+}
+.navbar-create-btn:hover {
+  opacity: 0.85;
+}
+
+.navbar-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.navbar-avatar-desktop {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+/* --- Sidebar Kiri (Desktop) --- */
+.left-sidebar-desktop {
+  grid-row: 2 / -1; /* Mulai dari baris 2 (di bawah navbar) */
+  height: calc(100vh - 60px); /* Tinggi penuh dikurangi navbar */
+  overflow-y: auto;
+  background-color: var(--color-bg-card);
+  border-right: 1px solid var(--color-border);
+  position: sticky;
+  top: 60px; /* Tempel di bawah navbar */
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  text-decoration: none;
+  color: var(--color-text-main);
+  font-weight: 500;
+  border-radius: 8px;
+  margin: 0.25rem 0;
+  transition: background-color 0.2s ease;
+}
+.sidebar-link:hover {
+  background-color: var(--color-bg);
+}
+
+/* --- Konten Utama --- */
+.main-content {
+  grid-row: 2 / -1;
+  overflow-y: auto; /* Izinkan konten di-scroll */
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* --- Tampilan Mobile --- */
+@media (max-width: 768px) {
+.app-layout {
+    /* Hanya 1 kolom di HP */
+    grid-template-columns: 1fr;
+  }
+
+  .top-navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  /* Sembunyikan sidebar desktop di HP */
+  .left-sidebar-desktop {
+    display: none;
+  }
+
+  /* Hapus padding dari <main> di HP */
+  .main-content {
+    padding: 0;
+  }
+
+  /* Hapus padding dari .container di HP (untuk full-width) */
+  .container {
+    max-width: 100%;
+    padding: 0; 
+  }
+  
+  /* --- PERBAIKAN FULL-WIDTH CARD --- */
+  /* Buat card jadi full-width */
+  .card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    /* Beri padding internal agar konten tidak menempel */
+    padding: 1.5rem;
+  }
+
+  /* Buat card di dalam .container (seperti Settings) tetap full-width */
+  .container .card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    margin-bottom: 0;
+  }
+  
+  /* --- AKHIR PERBAIKAN --- */
+  
+  /* Buat auth container full-width di HP */
+  .auth-container {
+    max-width: 100%;
+    margin: 0;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    min-height: 100vh;
+  }
+
+  .margin-kiri {
+    margin: 1rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+  }
+
+  .bold {
+    font-weight: 700;
+  }
+}
+
+/* src/index.css (GANTI SEMUA STYLE MOBILE SIDEBAR LAMA DENGAN INI) */
+
+/* --- Sidebar Mobile (Menu Hamburger) --- */
+.mobile-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background-color: var(--color-bg-card);
+  z-index: 110;
+  overflow-y: auto;
+  padding-top: 60px; /* Jarak dari navbar atas */
+  box-sizing: border-box;
+}
+
+/* --- Penyesuaian Style Sidebar Desktop --- */
+.left-sidebar-desktop .sidebar-link {
+    /* Padding untuk link di desktop */
+    padding: 0.9rem 1.5rem; 
+}
+
+/* --- Badge Notifikasi (Titik Merah) --- */
+.notification-badge {
+  position: absolute;
+  top: 0px; /* Disesuaikan untuk desktop */
+  right: 0px; /* Disesuaikan untuk desktop */
+  width: 10px;
+  height: 10px;
+  background-color: #FF3B30; /* Merah */
+  border-radius: 50%;
+  border: 2px solid var(--color-bg-card);
+}
+
+/* src/index.css */
+
+/* Style untuk wrapper link avatar di notifikasi */
+.notification-item-avatar-link {
+  flex-shrink: 0; /* <-- PROPERTI YANG BENAR DI TEMPAT YANG BENAR */
+  display: block; /* Membantu konsistensi render */
+}
+
+/* Penyesuaian badge di mobile */
+.md\:hidden .notification-badge {
+  top: -2px;
+  right: -2px;
+}
+
+/* --- Dropdown Notifikasi (PERBAIKAN) --- */
+/* src/index.css (TAMBAHKAN INI DI AKHIR FILE) */
+
+/* --- Badge Notifikasi (Titik Merah) --- */
+.notification-badge {
+  position: absolute;
+  top: 0px; 
+  right: 0px;
+  width: 10px;
+  height: 10px;
+  background-color: #FF3B30;
+  border-radius: 50%;
+  border: 2px solid var(--color-bg-card);
+}
+
+/* --- Dropdown Notifikasi (PERBAIKAN) --- */
+.notification-dropdown {
+  position: absolute; /* <-- Kunci agar tidak mendorong konten */
+  top: calc(100% + 12px);
+  right: 0;
+  width: 50vw; /* <-- Dikecilkan agar lebih 'kurus' */
+  max-width: 50vw; /* <-- Responsif di HP */
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  z-index: 200;
+  transform-origin: top right;
+}
+
+.notification-header {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left; /* <-- Dibuat rata kiri */
+}
+
+.notification-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-empty {
+  padding: 2rem 1rem;
+  text-align: left; /* <-- Dibuat rata kiri */
+  color: var(--color-text-subtle);
+}
+
+.notification-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--color-text-main);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left; /* <-- Dibuat rata kiri */
+}
+.notification-item:last-child {
+  border-bottom: none;
+}
+.notification-item:hover {
+  background-color: var(--color-bg);
+}
+.notification-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-break: break-word; /* <-- TAMBAHAN INI (agar teks turun) */
+}
+.notification-item strong {
+  font-weight: 600;
+}
+
+/* --- Perbaikan Badge di HP --- */
+@media (max-width: 768px) {
+  /* Atur ulang badge notif di HP */
+  .md\:hidden .notification-badge {
+    top: -2px;
+    right: -2px;
+  }
+}
+
+.tebal {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+/* src/index.css */
+
+/* src/index.css */
+
+/* --- NEW POST CARD ACTION STYLES (Penyesuaian Jarak & Garis) --- */
+.post-actions-new {
+  display: flex;
+  gap: 0.5rem; 
+  margin-top: 1rem;
+}
+
+/* Style umum untuk kedua tombol pil */
+.vote-buttons,
+.comment-button {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg); 
+  border-radius: 9999px; 
+  padding: 0.4rem 0.7rem; 
+  transition: background-color 0.2s ease;
+  text-decoration: none; 
+  border: 1px solid var(--color-text-subtle); /* Border dengan warna ikon */
+}
+
+/* Efek hover untuk kedua pil */
+.vote-buttons:hover,
+.comment-button:hover {
+  background-color: var(--color-border); 
+}
+
+.vote-btn {
+  background: none;
+  border: none;
+  color: var(--color-text-subtle); 
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.vote-btn:hover {
+  color: var(--color-text-main); 
+}
+
+.vote-btn.active {
+  color: var(--color-accent); 
+}
+
+.vote-count {
+  color: var(--color-text-subtle); 
+  font-weight: 600;
+  font-size: 0.9rem;
+  /* PERUBAHAN 1: Mengurangi margin kiri agar lebih dempet */
+  margin: 0 0.5rem 0 0rem; 
+  min-width: 25px;
+  text-align: center;
+}
+
+/* PERUBAHAN 2: Menambahkan garis di kiri tombol down-vote */
+.vote-buttons .vote-btn:last-child {
+  margin-left: 0.3rem; /* Jarak sebelum garis */
+  padding-left: 0.5rem; /* Jarak setelah garis */
+  /* Garis pembatas dengan warna ikon */
+  border-left: 1px solid var(--color-text-subtle); 
+  border-radius: 0; /* Hapus radius sisa dari .vote-btn */
+}
+
+.comment-button {
+  gap: 0.5rem; 
+  color: var(--color-text-main); 
+}
+
+.comment-button svg {
+  color: var(--color-text-subtle); 
+}
+
+.comment-button .comment-count {
+  color: var(--color-text-subtle); 
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.post-actions-new svg {
+  vertical-align: middle;
+}
+/* --- END NEW POST CARD ACTION STYLES --- */
+
+/* --- Perbaikan Layout Profil (sesuai req) --- */
+
+/* Wrapper untuk Banner */
+.profile-header {
+  width: 100%;
+  position: relative;
+}
+
+/* Wrapper untuk konten di bawah banner (avatar, tombol, bio) */
+.profile-content {
+  padding: 1.5rem;
+  position: relative; /* Ini PENTING untuk tombol absolut */
+}
+
+/* Wrapper HANYA untuk Avatar, untuk mengatur posisinya */
+.profile-top-content {
+  /* Hanya untuk memberi ruang agar avatar bisa 'naik' */
+  margin-bottom: 0;
+}
+
+/* Avatar Container (Diposisikan di 'profile-top-content') */
+.profile-avatar-container {
+  /* Hapus margin-top dan margin-left dari sini */
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid var(--color-bg-card);
+  background-color: var(--color-bg-card);
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+/* Tombol Aksi (Diposisikan di 'profile-content') */
+.profile-header-actions {
+  /* INI PERBAIKANNYA */
+  position: absolute;
+  top: 1.5rem;  /* Samakan dengan padding .profile-content */
+  right: 2rem; /* Samakan dengan padding .profile-content */
+  z-index: 3; /* Pastikan di atas avatar jika tumpang tindih */
+}
+
+.profile-header-actions .form-button {
+  padding: 0.5rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  width: auto;
+}
+
+/* Info profil (Nama, Bio, Stats) */
+.profile-display {
+  /* Kosongkan, biarkan flow normal */
+}
+
+/* Style untuk Tanggal Bergabung */
+.profile-joined-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-subtle);
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* --- Navigasi Tab Profil --- */
+/* --- Navigasi Tab Profil --- */
+.profile-tab-nav {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-card);
+      max-width: 45vw;
+    margin: 0 auto;
+  /* position: sticky, top, dan z-index dihapus */
+}
+
+.profile-tab-item {
+  background: none;
+  border: none;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-text-subtle);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s ease;
+}
+
+.profile-tab-item:hover {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+}
+
+.profile-tab-item.active {
+  color: var(--color-text-main);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Perbaikan di HP */
+@media (max-width: 768px) {
+  .profile-top-content {
+     margin-top: 1vh;
+  }
+  .profile-header-actions {
+    top: 1rem; /* Padding lebih kecil di HP */
+    right: 1rem;
+  }
+
+  .profile-avatar-container {
+  width: 125px;
+  height: 125px;
+}
+
+  .profile-tab-nav {
+    justify-content: space-around;
+    max-width: 100%;
+  }
+  .profile-tab-item {
+    padding: 1rem;
+    flex-grow: 1;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+}
+
+/* --- Perbaikan untuk Bio New Line --- */
+.profile-bio {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Halaman Explore Users --- */
+
+.user-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Jarak antar card */
+  /* Hapus padding dari .container di HP */
+  padding: 0 1rem 1rem 1rem;
+}
+
+.user-list-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.user-list-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+  overflow: hidden; /* Mencegah card rusak */
+}
+
+.user-list-card:hover {
+  background-color: var(--color-bg);
+}
+
+.user-list-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0; /* Mencegah avatar penyet */
+}
+
+.user-list-info {
+  overflow: hidden; /* Mencegah teks panjang merusak layout */
+}
+
+.user-list-username {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-list-bio {
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  margin: 0.25rem 0 0 0;
+  white-space: nowrap; /* Tampilkan 1 baris */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* (white-space: pre-wrap; akan ditambahkan dari .profile-bio jika perlu) */
+}
+
+/* --- Perbaikan Global --- */
+/* (Menambahkan ini agar .margin-kiri dan .bold berfungsi di Desktop juga) */
+.margin-kiri {
+  margin: 1rem;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+.bold {
+  font-weight: 700;
+}
+
+/* Aturan di HP */
+@media (max-width: 768px) {
+  .user-list-container {
+    padding: 0; /* Hapus padding di HP */
+  }
+  .user-list-card {
+    border-radius: 0; /* Full-width di HP */
+    border-left: none;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .user-list-container .user-list-card:first-of-type {
+     border-top: 1px solid var(--color-border);
+  }
+}
+
+/* --- CSS untuk Statistik Profil yang Dapat Diklik --- */
+.profile-stats-container {
+  display: flex;
+  gap: 1rem;
+  color: var(--color-text-subtle);
+  margin-top: 1rem;
+  flex-wrap: nowrap;
+}
+
+.profile-stat-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--color-text-subtle);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.profile-stat-link:hover {
+  text-decoration: underline;
+  color: var(--color-text-subtle);
+}
+
+.profile-stat-link strong,
+.profile-stats-container span strong {
+  color: var(--color-text-main);
+  font-weight: 500;
+}
+
+/* --- Perbaikan Statistik Profil di HP --- */
+.profile-stats-container > span,
+.profile-stats-container > .profile-stat-link {
+  white-space: nowrap; /* Paksa "2 pengikut" untuk tetap di satu baris */
+}
+
+
+/* --- CSS untuk Modal Follow List --- */
+.follow-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.follow-modal-content {
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 500px; /* Sedikit lebih lebar dari modal standar */
+  height: 70vh; /* Tinggi 70% dari layar */
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.follow-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.follow-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.follow-modal-body {
+  overflow-y: auto; /* Kunci agar list bisa di-scroll */
+  flex-grow: 1;
+}
+
+/* Penyesuaian untuk UserCard di dalam modal */
+.follow-modal-body .user-list-card {
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+}
+.follow-modal-body .user-list-card:last-child {
+  border-bottom: none;
+}
+
+/* --- TAMBAHAN BARU UNTUK HALAMAN AUTH --- */
+.form-group-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.form-group-checkbox input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.form-group-checkbox label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+  line-height: 1.4;
+}
+.form-group-checkbox label a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+/* TAMBAHKAN INI KE src/index.css 
+  untuk mengatur style tombol saat nonaktif 
+*/
+
+.form-button:disabled {
+  /* Ini adalah "cursor block" yang Anda minta (not-allowed) 
+  */
+  cursor: not-allowed;
+
+  /* Ganti warna agar terlihat nonaktif 
+  */
+  background-color: var(--color-border);
+  color: var(--color-text-subtle);
+  opacity: 0.7;
+
+  /* Hapus semua efek :hover (seperti shadow dan transform) 
+  */
+  transform: none;
+  box-shadow: none;
+}
+
+/* Kita juga harus menimpa :hover secara eksplisit 
+  agar tidak ada efek saat di-hover dalam kondisi disabled 
+*/
+.form-button:disabled:hover {
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
+.auth-switch-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-subtle);
+}
+.auth-switch-link a {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.auth-switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* src/index.css */
+
+/* --- Custom Video Player Styles --- */
+.custom-video-player-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #000; /* Latar belakang hitam untuk video */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: default; /* Default cursor */
+}
+
+.custom-video-player-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Menjaga rasio aspek, tanpa crop */
+  display: block;
+}
+
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+  padding: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  color: white; /* Warna teks untuk kontrol */
+}
+
+.video-controls.visible {
+  opacity: 1;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  width: calc(100% - 20px); /* Kurangi padding */
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 0 10px 10px 10px; /* Atur margin agar tidak terlalu mepet */
+  cursor: pointer;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--color-primary); /* Warna highlight */
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+/* Control Buttons (Play, Pause, Volume, Download, Fullscreen) */
+.control-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1em;
+  padding: 0 5px; /* Sedikit padding horizontal */
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 5px;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.control-btn:hover {
+  color: var(--color-primary);
+}
+
+.time-display {
+  font-size: 0.9em;
+  min-width: 80px; /* Pastikan ruang cukup */
+  text-align: center;
+}
+
+/* Volume Control */
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.volume-slider {
+  width: 80px;
+  -webkit-appearance: none; /* Override default browser styles */
+  appearance: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  height: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Flex grow spacer for right-aligned items */
+.control-buttons > div:nth-child(4) {
+  flex-grow: 1;
+}
+
+/* Ketika di fullscreen, pastikan video fill */
+.custom-video-player-container:-webkit-full-screen .custom-video-player-video,
+.custom-video-player-container:-moz-full-screen .custom-video-player-video,
+.custom-video-player-container:-ms-fullscreen .custom-video-player-video,
+.custom-video-player-container:fullscreen .custom-video-player-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* atau 'cover' jika ingin mengisi seluruh layar */
+}
+
+/* ===== Custom Video Player (minimal elegant) ===== */
+.cvp {
+  position: relative;
+  width: 100%;
+  max-height: 80vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.cvp__video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* center play button */
+.cvp__centerPlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.85);
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><polygon points="18,12 38,24 18,36" fill="black"/></svg>') center / 50% 50% no-repeat;
+  cursor: pointer;
+  transition: transform .15s ease, opacity .2s ease;
+}
+.cvp__centerPlay:hover { transform: scale(1.06); }
+
+/* bottom bar */
+.cvp__bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.cvp:hover .cvp__bar,
+.cvp:focus-within .cvp__bar { opacity: 1; }
+
+/* buttons (icon-only via CSS masks) */
+.cvp__btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,.9);
+  border-radius: 9999px;
+  border: 0;
+  cursor: pointer;
+}
+.cvp__btn--play { mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><polygon points="18,12 38,24 18,36" fill="black"/></svg>') center / 55% no-repeat; }
+.cvp__btn--pause { mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="14" y="12" width="8" height="24" fill="black"/><rect x="26" y="12" width="8" height="24" fill="black"/></svg>') center / 55% no-repeat; }
+.cvp__btn--volume { mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M20 18 L14 18 L10 22 L10 26 L14 26 L20 30 L20 18 Z" fill="black"/><path d="M27 17 C31 20,31 28,27 31" stroke="black" stroke-width="4" fill="none"/></svg>') center / 60% no-repeat; }
+.cvp__btn--muted { mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M20 18 L14 18 L10 22 L10 26 L14 26 L20 30 L20 18 Z" fill="black"/><line x1="28" y1="18" x2="36" y2="30" stroke="black" stroke-width="4"/><line x1="36" y1="18" x2="28" y2="30" stroke="black" stroke-width="4"/></svg>') center / 60% no-repeat; }
+.cvp__btn--fs { mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><polyline points="18,8 8,8 8,18" stroke="black" stroke-width="4" fill="none"/><polyline points="30,8 40,8 40,18" stroke="black" stroke-width="4" fill="none"/><polyline points="18,40 8,40 8,30" stroke="black" stroke-width="4" fill="none"/><polyline points="30,40 40,40 40,30" stroke="black" stroke-width="4" fill="none"/></svg>') center / 60% no-repeat; }
+
+.cvp__seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px; flex: 1;
+  background: rgba(255,255,255,.35);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.cvp__seek::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width: 12px; height: 12px; border-radius: 9999px;
+  background: #fff; border: 0;
+}
+
+/* --- Perbaikan Tombol Download Lightbox --- */
+.yarl__button svg {
+  /* Paksa ikon SVG (stroke="currentColor") jadi putih */
+  color: #ffffff;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+}
+
+.tombol_download {
+  position: fixed;
+  top: 16;
+  right: 150;
+  z-index: 9999999999 !important;
+}
+
+.yarl__button:hover svg {
+  opacity: 1;
+}

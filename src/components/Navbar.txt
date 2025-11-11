@@ -1,0 +1,75 @@
+// src/components/Navbar.jsx
+
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+export default function Navbar() {
+  const { session } = useAuth();
+  const navigate = useNavigate();
+  
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const handleLogout = () => {
+    // Fungsi ini tidak ada di navbar, tapi kita siapkan
+    // (Ada di halaman Settings)
+  };
+
+  return (
+    <nav className="navbar">
+      <Link to="/" className="navbar-brand" onClick={closeMobileMenu}>fex</Link>
+      
+      {/* --- Menu Desktop --- */}
+      <div className="navbar-menu">
+        <Link to="/explore">Explore</Link>
+        <Link to="/rooftoping">Rooftoping</Link>
+        <Link to="/abandoned">Abandoned</Link>
+        
+        {session ? (
+          <>
+            <Link to="/create" className="button-primary">Post</Link>
+            {/* --- LINK DIUBAH --- */}
+            <Link to="/settings" className="button-secondary">Profile</Link>
+          </>
+        ) : (
+          <Link to="/auth" className="button-primary">Login</Link>
+        )}
+      </div>
+
+      {/* --- Tombol Hamburger --- */}
+      <button 
+        className="hamburger-menu" 
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+        aria-label="Toggle navigation"
+      >
+        <div className={`hamburger-line ${isMobileMenuOpen ? "open" : ""}`} />
+        <div className={`hamburger-line ${isMobileMenuOpen ? "open" : ""}`} />
+        <div className={`hamburger-line ${isMobileMenuOpen ? "open" : ""}`} />
+      </button>
+
+      {/* --- Menu Mobile --- */}
+      <div className={`mobile-nav-menu ${isMobileMenuOpen ? "open" : ""}`}>
+        <Link to="/" onClick={closeMobileMenu}>Home</Link>
+        <Link to="/explore" onClick={closeMobileMenu}>Explore</Link>
+        <Link to="/rooftoping" onClick={closeMobileMenu}>Rooftoping</Link>
+        <Link to="/abandoned" onClick={closeMobileMenu}>Abandoned</Link>
+        
+        <hr style={{ borderColor: 'var(--color-border)', margin: '1rem 0' }} />
+        
+        {session ? (
+          <>
+            <Link to="/create" onClick={closeMobileMenu} className="button-primary">Post</Link>
+            {/* --- LINK DIUBAH --- */}
+            <Link to="/settings" onClick={closeMobileMenu} className="button-secondary">Profile</Link>
+          </>
+        ) : (
+          <Link to="/auth" onClick={closeMobileMenu} className="button-primary">Login</Link>
+        )}
+      </div>
+    </nav>
+  );
+}
